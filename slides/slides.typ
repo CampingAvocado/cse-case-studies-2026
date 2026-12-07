@@ -31,7 +31,7 @@
   ..row("^^x", [_Reflect_ `x` (type, member, function, namespace, …) into a #key[value] of type `std::meta::info`], [P2996]),
   ..row("[: r :]", [_Splice_ a reflection #key[back into code], the inverse of `^^`: \
     #box[`[:^^x:]`] is `x` again], [P2996]),
-  ..row("template for", [_Expand_ the loop body #key[once per element] at compile time, each with its own type], [P1306]),
+  ..row("template for", [_Expand_ the loop body #key[once per element] at compile time: each element is a constant], [P1306]),
   ..row("[[=v]]", [_Annotate_ a declaration with #key[typed metadata], visible only through reflection], [P3394]),
 )
 #v(1fr)
@@ -40,7 +40,7 @@
 
 == One source of truth
 
-#code-steps("cli_parser.cpp", "config", ((8, 9, 10, 11, 12), (1, 2, 3, 4, 5, 6)))
+#code-steps("cli_parser.cpp", "config", ((3, 4, 5, 6, 7), none))
 
 == Generic `add_options`
 
@@ -58,10 +58,9 @@
 == Putting it together
 
 #let ann = regex("\[\[=Help\{[^}]*\}\]\]")
-#code("cli_parser.cpp", "config", size: 12.5pt,
-  keep: ((1, 2), (6, 12)),
+#code("cli_parser.cpp", "config", size: 13.5pt,
   marks: (ann,))
-#code("cli_parser.cpp", "parse", size: 12.5pt,
+#code("cli_parser.cpp", "parse", size: 13.5pt,
   keep: ((1, 2), (5, 6), (10, 10), (12, 14)),
   marks: ("typename T", "T& cfg", "template for", "^^T", "[:m:]"))
 

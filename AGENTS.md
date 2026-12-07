@@ -67,9 +67,9 @@ The examples must compile and run: `make check`.
   inside the helpers.
 - GCC 16 reflection specifics (`-std=c++26 -freflection`):
   - type splices used as template arguments need `typename [: ... :]`.
-  - annotation values must be structural constants: copy string literals with
-    `std::define_static_string(std::string_view(s))` (see `Help` in
-    `cli_parser.cpp`).
+  - annotation values must be structural constants, and pointers to string
+    literals are rejected (GCC only reports it at `meta::extract`). Store text
+    in a `char` array member, as `Help` in `cli_parser.cpp` does.
 
 ## Outline
 

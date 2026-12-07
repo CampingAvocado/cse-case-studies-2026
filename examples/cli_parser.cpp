@@ -5,12 +5,7 @@
 #include <string>
 
 // [slide:config]
-struct Help {
-    const char* text;
-    // annotations can't hold a pointer to a string literal
-    consteval Help(const char* s)
-        : text(std::define_static_string(std::string_view(s))) {}
-};
+struct Help { char text[64]; };
 
 struct SimConfig {
     [[=Help{"Time step size"}]]   double dt = 0.01;
