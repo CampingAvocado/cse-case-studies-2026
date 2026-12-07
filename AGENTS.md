@@ -44,16 +44,17 @@ Then use the helpers from `slides/lib.typ`:
 - `#code-steps("cli_parser.cpp", "parse", (none, (4, 5), (9,)))` walks through
   the listing: one PDF page per step, with the listing in the same place on
   each. This is the default way to explain code.
+- `code()` also takes `marks` (strings/regexes drawn with a marker-pen
+  background), `keep` (line ranges; gaps become "…") and `size`. See `lib.typ`.
 - `#output("cli_help")` shows `build/cli_help.txt`, real program output produced
   by `make check` (see the `Makefile` for which outputs exist).
 
 Focus line numbers count from the first line of the region, so check them in the
-PNGs after editing the region. Code is 18pt to start with (`code-size` in
-`lib.typ`); adjust it as slides need.
+PNGs after editing the region. Code is 17pt (`code-size` in
+`lib.typ`), which fits about 66 characters per line; wrapped lines are the most common
+layout fault. Adjust it as slides need.
 
-The examples must compile and run: `make check` (CLI, default shell) and
-`make check-mpi` (inside `nix develop .#mpi`). Each example keeps its `main()`
-outside the slide regions.
+The examples must compile and run: `make check`.
 
 ## Gotchas
 
@@ -69,8 +70,6 @@ outside the slide regions.
   - annotation values must be structural constants: copy string literals with
     `std::define_static_string(std::string_view(s))` (see `Help` in
     `cli_parser.cpp`).
-- OpenMPI's `MPI_DOUBLE` etc. are not constant expressions, so functions
-  returning them cannot be `consteval`.
 
 ## Outline
 

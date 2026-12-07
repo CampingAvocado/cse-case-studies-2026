@@ -17,14 +17,12 @@
       common = [
         typst
         pkgs.gcc16
+        pkgs.cli11
         pkgs.gnumake
         pkgs.imagemagick
         pkgs.watchexec
       ];
     in {
-      devShells.${system} = {
-        default = pkgs.mkShell { packages = common; };
-        mpi = pkgs.mkShell { packages = common ++ [ pkgs.openmpi ]; };
-      };
+      devShells.${system}.default = pkgs.mkShell { packages = common; };
     };
 }

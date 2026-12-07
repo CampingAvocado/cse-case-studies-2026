@@ -1,11 +1,11 @@
-# Run inside `nix develop` (check-mpi: `nix develop .#mpi`).
+# Run inside `nix develop`.
 CXX      ?= g++
 CXXFLAGS := -std=c++26 -freflection -Wall -Wextra
 TYPST    := typst compile --root .
 DECK     := slides/slides.typ
-OUTPUTS  := build/cli_help.txt build/cli_run.txt
+OUTPUTS  := build/cli_help.txt build/cli_run.txt build/before_help.txt
 
-.PHONY: pdf png sheet check check-mpi watch clean
+.PHONY: pdf png sheet check watch clean
 
 pdf: build/slides.pdf
 
@@ -28,15 +28,17 @@ build/sim: examples/cli_parser.cpp
 	$(CXX) $(CXXFLAGS) -o $@ $<
 
 build/cli_help.txt: build/sim
-	{ echo '$$ ./sim --help'; build/sim --help; } > $@
+	{ echo '$$ ./sim --help'; cd build && ./sim --help; } | cat -s | sed '1{n;/^$$/d}' > $@
 
 build/cli_run.txt: build/sim
-	{ echo '$$ ./sim --dt 0.5 --steps 20'; build/sim --dt 0.5 --steps 20; } > $@
+	{ echo '$$ ./sim --dt 0.5 --steps 20'; cd build && ./sim --dt 0.5 --steps 20; } > $@
 
-check-mpi: examples/make_mpi_struct_type.cpp
-	@mkdir -p build
-	mpicxx $(CXXFLAGS) -o build/mpi_struct $<
-	mpirun --oversubscribe -n 2 build/mpi_struct
+build/before/sim: examples/cli11_before.cpp
+	@mkdir -p build/before
+	$(CXX) $(CXXFLAGS) -o $@ $<
+
+build/before_help.txt: build/before/sim
+	{ echo '$$ ./sim --help'; cd build/before && ./sim --help; } | cat -s | sed '1{n;/^$$/d}' > $@
 
 watch: $(OUTPUTS)
 	typst watch --root . $(DECK) build/slides.pdf
