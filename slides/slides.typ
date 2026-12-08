@@ -40,17 +40,16 @@
 
 == One source of truth
 
-#code-steps("cli_parser.cpp", "config", ((3, 4, 5, 6, 7), none))
+#code("cli_parser.cpp", "config")
 
 == Generic `add_options`
 
 #v(1fr)
 #code-steps("cli_parser.cpp", "parse", (
   none,             // overview: same signature as the CLI11 version
-  (4, 5, 6),        // members of T (access_context, define_static_array)
-  (5, 6, 13),       // template for: body expanded per member
-  (7, 8, 9),        // annotations + compile-time check
-  (10, 11),         // extract help text, member name
+  (4, 5, 6),        // members of Config + template for (body expanded per member)
+  (7, 8, 9, 10),    // annotations: check + extract help text
+  (11,),            // member name
   (12,),            // splice: cfg.[:m:] is cfg.dt, cfg.steps, ...
 ))
 #v(1fr)
@@ -62,7 +61,7 @@
   marks: (ann,))
 #code("cli_parser.cpp", "parse", size: 13.5pt,
   keep: ((1, 2), (5, 6), (10, 10), (12, 14)),
-  marks: ("typename T", "T& cfg", "template for", "^^T", "[:m:]"))
+  marks: ("typename Config", "Config& cfg", "template for", "^^Config", "[:m:]"))
 
 == Running it
 

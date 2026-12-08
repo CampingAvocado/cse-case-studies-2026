@@ -15,12 +15,12 @@ struct SimConfig {
 // [end]
 
 // [slide:parse]
-template <typename T>
-void add_options(CLI::App& app, T& cfg) {
+template <typename Config>
+void add_options(CLI::App& app, Config& cfg) {
     namespace meta = std::meta;
     constexpr auto ctx = meta::access_context::current();
     template for (constexpr auto m : std::define_static_array(
-            meta::nonstatic_data_members_of(^^T, ctx))) {
+            meta::nonstatic_data_members_of(^^Config, ctx))) {
         constexpr auto anns = std::define_static_array(
             meta::annotations_of_with_type(m, ^^Help));
         static_assert(anns.size() == 1, "every option needs Help");

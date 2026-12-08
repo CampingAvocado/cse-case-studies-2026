@@ -26,15 +26,18 @@
 // A highlighted C++ listing of a region.
 // - focus: snippet line numbers (1-based) that stay coloured; all other lines
 //   are dimmed. `none` shows everything.
+// - dim: snippet line numbers to dim (on top of `focus`).
 // - marks: strings or regexes; every match gets a marker-pen background.
+// - mark-lines: snippet line numbers whose whole text gets a marker-pen background.
 // - keep: line ranges to show, e.g. ((1, 2), (6, 12)); gaps become "…" lines.
 // - size: code size for this listing (default `code-size`).
-#let code(file, region, focus: none, marks: (), keep: none, size: none) = {
+#let code(file, region, focus: none, dim: (), marks: (), mark-lines: (),
+    keep: none, size: none) = {
   show raw.line: it => {
-    let body = if focus == none or it.number in focus { it } else {
-      text(fill: dim-color, it.text)
-    }
-    let hits = marks.map(m => it.text.matches(m)).flatten()
+    let shown = (focus == none or it.number in focus) and it.number not in dim
+    let body = if shown { it } else { text(fill: dim-color, it.text) }
+    let line-marks = if it.number in mark-lines { (regex("\\S(.*\\S)?"),) } else { () }
+    let hits = (marks + line-marks).map(m => it.text.matches(m)).flatten()
     if hits.len() == 0 { return body }
     // Monospace: a match's position is its character offset times the glyph width.
     context {
@@ -59,10 +62,18 @@
 }
 
 // Step-through of one listing: one PDF page per entry in `steps`.
-// Each step is a focus array (see `code`), or none for the full listing.
+// Each step is an array of line numbers, or none for the plain full listing.
+// On each page the current step's lines get a marker-pen background, lines of
+// earlier steps stay coloured, and lines that only later steps cover are dimmed.
 #let code-steps(file, region, steps) = {
-  for (i, focus) in steps.enumerate() {
-    only(i + 1, code(file, region, focus: focus))
+  let lines(ss) = ss.filter(s => s != none).flatten()
+  for (i, cur) in steps.enumerate() {
+    let seen = lines(steps.slice(0, i + 1))
+    let dim = if cur == none { () } else {
+      lines(steps.slice(i + 1)).filter(l => l not in seen)
+    }
+    let marked = if cur == none { () } else { cur }
+    only(i + 1, code(file, region, dim: dim, mark-lines: marked))
   }
 }
 
