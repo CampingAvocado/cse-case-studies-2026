@@ -60,8 +60,9 @@
 #code("cli_parser.cpp", "config", size: 13.5pt,
   marks: (ann,))
 #code("cli_parser.cpp", "parse", size: 13.5pt,
-  keep: ((1, 2), (5, 6), (10, 10), (12, 14)),
-  marks: ("typename Config", "Config& cfg", "template for", "^^Config", "[:m:]"))
+  keep: ((1, 2), (5, 6), (10, 14)),
+  marks: ("typename Config", "Config& cfg", "template for", "^^Config",
+    "identifier_of", "[:m:]"))
 
 == Running it
 
